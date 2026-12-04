@@ -10,3 +10,6 @@ import pytest
 ], ids=['with-rest', 'ideal', 'without-rest', 'zero', 'stack-of-one'])
 def test_split_into_stacks(quantity: int, stack_size: int, expected: list[int]) -> None:
     assert split_into_stacks(quantity, stack_size) == expected
+
+def test_stack_size_auto() -> None:
+    assert split_into_stacks(100) == [20, 20, 20, 20, 20]
