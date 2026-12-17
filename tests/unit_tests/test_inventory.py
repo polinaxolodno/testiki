@@ -13,3 +13,8 @@ def test_split_into_stacks(quantity: int, stack_size: int, expected: list[int]) 
 
 def test_stack_size_auto() -> None:
     assert split_into_stacks(100) == [20, 20, 20, 20, 20]
+
+def test_negative_quantity() -> None:
+    with pytest.raises(ValueError) as err:
+        split_into_stacks(-100)
+    assert str(err.value) == "quantity can't be negative"
